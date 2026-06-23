@@ -1,0 +1,17 @@
+# Telegram credentials for the Telegram Claude Orchestrator.
+#
+# 1. Copy this file:
+#       cp config/telegram.conf.example "$HOME/.config/cc-orchestrator/telegram.conf"
+# 2. Replace the placeholders below with your real values.
+# 3. Lock it down so only you can read it:
+#       chmod 600 "$HOME/.config/cc-orchestrator/telegram.conf"
+#
+# NEVER commit the real file. The .gitignore ignores every *.conf except *.example.
+# The token is treated like a password and is never printed by any script.
+
+# Bot token from @BotFather (looks like 123456789:AA...).
+TG_TOKEN=<YOUR_BOT_TOKEN>
+
+# Your numeric chat id. Outbound replies go here; the poller also filters inbound to this id.
+# Get it from: https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates  (message.chat.id)
+TG_CHAT_ID=<YOUR_CHAT_ID>

@@ -1,0 +1,36 @@
+# --- secrets: NEVER commit real credentials ---
+# Ignore every .conf except the .example templates.
+*.conf
+!*.conf.example
+telegram.conf
+*.token
+*.secret
+*.env
+.env
+.env.*
+
+# --- runtime state (machine-local, may contain message contents) ---
+tg_queue.jsonl
+tg_offset
+tg_processed_count
+last_heartbeat
+monitor_active
+*.lock
+logs/
+tg_downloads/
+
+# --- OS cruft ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+desktop.ini
+
+# --- editor / tooling ---
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+__pycache__/
+*.pyc

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Cheap-model heartbeat (layer 3). Runs every 5 min; writes a liveness stamp and,
+  ONLY if messages are stale (main session offline), invokes a cheap model to ack.
+
+  Before loading: replace every $HOME below with your ABSOLUTE home path
+  (launchd does not expand $HOME inside <string> values). Set CHEAP_MODEL to a
+  cheap, fast model id, and CLAUDE_BIN to your `claude` CLI path.
+
+  Load:   launchctl load   ~/Library/LaunchAgents/com.example.cc-orchestrator.heartbeat.plist
+  Unload: launchctl unload ~/Library/LaunchAgents/com.example.cc-orchestrator.heartbeat.plist
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.example.cc-orchestrator.heartbeat</string>
+
+    <key>Comment</key>
+    <string>Heartbeat — runs every 5 min, invokes a cheap model if messages are stale</string>
+
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/sh</string>
+      <string>$HOME/.cc-orchestrator/heartbeat_worker.sh</string>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>$HOME/.cc-orchestrator/logs/heartbeat.log</string>
+    <key>StandardErrorPath</key>
+    <string>$HOME/.cc-orchestrator/logs/heartbeat.err.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>HOME</key>
+      <string>$HOME</string>
+      <key>PATH</key>
+      <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+      <key>CHEAP_MODEL</key>
+      <string>&lt;CHEAP_MODEL_ID&gt;</string>
+      <key>CLAUDE_BIN</key>
+      <string>/opt/homebrew/bin/claude</string>
+    </dict>
+  </dict>
+</plist>

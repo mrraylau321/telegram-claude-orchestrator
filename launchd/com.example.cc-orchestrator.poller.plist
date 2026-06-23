@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Telegram poller daemon (layer 1). Appends incoming messages to the queue file.
+  Runs no model. KeepAlive so it restarts if it ever exits.
+
+  Before loading: replace every $HOME below with your ABSOLUTE home path
+  (launchd does not expand $HOME inside <string> values), and adjust paths if
+  you placed the scripts/state elsewhere.
+
+  Load:   launchctl load   ~/Library/LaunchAgents/com.example.cc-orchestrator.poller.plist
+  Unload: launchctl unload ~/Library/LaunchAgents/com.example.cc-orchestrator.poller.plist
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.example.cc-orchestrator.poller</string>
+
+    <key>Comment</key>
+    <string>Telegram poller daemon — appends messages to ~/.cc-orchestrator/tg_queue.jsonl</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/sh</string>
+      <string>$HOME/.cc-orchestrator/tg_listen_daemon.sh</string>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>$HOME/.cc-orchestrator/logs/poller.log</string>
+    <key>StandardErrorPath</key>
+    <string>$HOME/.cc-orchestrator/logs/poller.err.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>HOME</key>
+      <string>$HOME</string>
+      <key>PATH</key>
+      <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+  </dict>
+</plist>
